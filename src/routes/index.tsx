@@ -40,7 +40,7 @@ const PROJECTS: Project[] = [
     description:
       "A Python suite that automates repetitive workflows — scraping, file processing, and scheduled reports.",
     githubUrl: "https://github.com",
-    imageUrl: "/assets/photo-1526374965328-7f61d4dc18c5.jfif", // Replace with your provided asset path
+    imageUrl: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600", // Replace with your provided asset path
     gradient: "from-emerald-900/70 via-emerald-700/40 to-black/60",
     isWeb: false,
   },
