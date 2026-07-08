@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Github,
   Linkedin,
@@ -108,9 +108,17 @@ function useTypewriter(text: string, speed = 28, startDelay = 900) {
   return { out, done };
 }
 
-function useIntersectionObserver(options = {}) {
+function useIntersectionObserver(options: IntersectionObserverInit = {}) {
   const [isIntersecting, setIsIntersecting] = useState(false);
   const [ref, setRef] = useState<HTMLElement | null>(null);
+  const observerOptions = useMemo(
+    () => ({
+      root: options.root ?? null,
+      rootMargin: options.rootMargin ?? "0px",
+      threshold: options.threshold ?? 0.1,
+    }),
+    [options.root, options.rootMargin, options.threshold],
+  );
 
   useEffect(() => {
     if (!ref) return;
@@ -118,11 +126,11 @@ function useIntersectionObserver(options = {}) {
     const observer = new IntersectionObserver(([entry]) => {
       // This sets it to true when in view, and resets to false when scrolled away
       setIsIntersecting(entry.isIntersecting);
-    }, { threshold: 0.1, ...options });
+    }, observerOptions);
 
     observer.observe(ref);
     return () => observer.disconnect();
-  }, [ref, options]);
+  }, [ref, observerOptions]);
 
   return [setRef, isIntersecting] as const;
 }
@@ -361,13 +369,13 @@ function SkillsSection() {
     <section
       id="skills"
       ref={scrollRef}
-      className={`relative border-t border-white/10 bg-black px-6 py-24 md:px-12 scroll-morph-element ${
+      className={`relative overflow-x-clip border-t border-white/10 bg-black px-6 py-24 md:px-12 scroll-morph-element ${
         inView ? "is-visible" : ""
       }`}
     >
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 md:grid-cols-2">
         {/* Donut chart */}
-        <div className="relative mx-auto flex h-[380px] w-[380px] items-center justify-center">
+        <div className="relative mx-auto flex size-[min(380px,calc(100vw-3rem))] items-center justify-center">
           <svg
             viewBox="0 0 200 200"
             className="h-full w-full -rotate-90 drop-shadow-[0_0_30px_rgba(34,197,94,0.25)]"
@@ -440,11 +448,11 @@ function SkillsSection() {
             delay="1.5s" 
           />
           
-          <div className="absolute right-64 top-[calc(var(--spacing)*-3)] text-white/80 animate-float">Others</div>
+          <div className="absolute right-[67%] top-0 text-sm text-white/80 animate-float sm:text-base">Others</div>
         </div>
 
         {/* Expertise loading circle */}
-        <div className="relative mx-auto h-[380px] w-[380px]">
+        <div className="relative mx-auto size-[min(380px,calc(100vw-3rem))]">
           <div className="absolute inset-6 rounded-full border border-white/5" />
           <div className="absolute inset-16 rounded-full border border-white/5" />
           <div
