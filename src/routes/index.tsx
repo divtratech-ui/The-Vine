@@ -39,7 +39,7 @@ const PROJECTS: Project[] = [
     title: "Automation Toolkit",
     description:
       "A Python suite that automates repetitive workflows — scraping, file processing, and scheduled reports.",
-    githubUrl: "https://github.com",
+    githubUrl: "https://github.com/divtratech-ui/Excel-to-word-to-pdf",
     imageUrl: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600", // Replace with your provided asset path
     gradient: "from-emerald-900/70 via-emerald-700/40 to-black/60",
     isWeb: false,
