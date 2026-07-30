@@ -45,6 +45,15 @@ const PROJECTS: Project[] = [
     isWeb: false,
   },
   {
+    title: "Automation Toolkit 2.0",
+    description:
+      "A Python automation tool for sending personalized emails with PDF attachments from Excel data, with logging and delivery management.",
+    githubUrl: "https://github.com/divtratech-ui/Mass-email-sender",
+    imageUrl: "https://images.unsplash.com/photo-1722080826167-4ea87368cbc5?q=80&w=700", // Replace with your provided asset path
+    gradient: "from-emerald-900/70 via-emerald-700/40 to-black/60",
+    isWeb: false,
+  },
+  {
     title: "Modern Japanese Dictionary",
     description:
       "Jisho Explorer is a modern Japanese learning platform built to simplify vocabulary discovery. It combines a clean UI with powerful search and exploration features, creating a smoother experience for students and enthusiasts looking to understand Japanese words and meanings.",
