@@ -71,6 +71,15 @@ const PROJECTS: Project[] = [
     gradient: "from-teal-900/70 via-emerald-600/40 to-black/60",
     isWeb: true,
   },
+  {
+    title: "IoT LED Control Dashboard",
+    description:
+      "LED24 is a modern web-based LED control platform designed to provide users with a simple and convenient way to manage their LED lighting systems. With a clean and intuitive interface, the platform is built to make lighting control accessible from the web.",
+    githubUrl: "https://github.com/divtratech-ui/IoT-LED-Control",
+    previewUrl: "https://led24.vercel.app", // Replace with your actual deployed website link
+    gradient: "from-teal-900/70 via-emerald-600/40 to-black/60",
+    isWeb: true,
+  },
 ];
 
 type Skill = {
@@ -163,71 +172,70 @@ function Index() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-black/80" />
 
         <div className="relative z-10 mx-auto grid min-h-screen max-w-6xl grid-cols-1 items-center gap-10 px-6 py-16 md:grid-cols-2 md:px-12">
-        {/* Title */}
+          {/* Title */}
           <div className="flex justify-center md:justify-start">
-          <h1
-            className="font-script select-none text-white leading-none animate-float-vine"
-            style={{
-              fontFamily: "'Astloch', cursive",
-              fontSize: "clamp(6rem, 14vw, 12rem)",
-              textShadow: "0 4px 30px rgba(0,0,0,0.6)",
-            }}
-          >
-            <span className="block">The</span>
-            <span className="block pl-8 md:pl-14">Vine</span>
-          </h1>
-          </div>
-
-        {/* About */}
-          <div className="relative border-l border-white/20 pl-6 md:pl-10 animate-fade-up">
-          <h2
-            className="mb-5 text-2xl font-bold tracking-wide md:text-3xl"
-            style={{ color: "var(--vine)" }}
-          >
-            About Me
-          </h2>
-          <p
-            className="min-h-[10rem] text-lg leading-relaxed text-white/90 md:text-xl"
-            style={{ 
-              fontFamily: "'Updock', cursive",
-              fontSize: "clamp(2rem, 2.5vw, 7.25rem)",
-             }}
-            aria-label={ABOUT_TEXT}
-          >
-            {out}
-            <span
-              aria-hidden="true"
-              className={`ml-0.5 inline-block w-[2px] translate-y-1 self-end ${
-                done ? "opacity-0" : "animate-pulse"
-              }`}
+            <h1
+              className="font-script select-none text-white leading-none animate-float-vine"
               style={{
-                height: "1.1em",
-                backgroundColor: "var(--vine)",
-                verticalAlign: "text-bottom",
+                fontFamily: "'Astloch', cursive",
+                fontSize: "clamp(6rem, 14vw, 12rem)",
+                textShadow: "0 4px 30px rgba(0,0,0,0.6)",
               }}
-            />
-          </p>
-
-          <div className="mt-8 flex items-center gap-5">
-            <a
-              href="https://github.com/divtratech-ui"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="text-white/85 transition-transform hover:scale-110 hover:text-white"
             >
-              <Github className="h-6 w-6" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/divine-idowu-8ba762420/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="text-white/85 transition-transform hover:scale-110 hover:text-white"
-            >
-              <Linkedin className="h-6 w-6" />
-            </a>
+              <span className="block">The</span>
+              <span className="block pl-8 md:pl-14">Vine</span>
+            </h1>
           </div>
+
+          {/* About */}
+          <div className="relative border-l border-white/20 pl-6 md:pl-10 animate-fade-up">
+            <h2
+              className="mb-5 text-2xl font-bold tracking-wide md:text-3xl"
+              style={{ color: "var(--vine)" }}
+            >
+              About Me
+            </h2>
+            <p
+              className="min-h-[10rem] text-lg leading-relaxed text-white/90 md:text-xl"
+              style={{
+                fontFamily: "'Updock', cursive",
+                fontSize: "clamp(2rem, 2.5vw, 7.25rem)",
+              }}
+              aria-label={ABOUT_TEXT}
+            >
+              {out}
+              <span
+                aria-hidden="true"
+                className={`ml-0.5 inline-block w-[2px] translate-y-1 self-end ${done ? "opacity-0" : "animate-pulse"
+                  }`}
+                style={{
+                  height: "1.1em",
+                  backgroundColor: "var(--vine)",
+                  verticalAlign: "text-bottom",
+                }}
+              />
+            </p>
+
+            <div className="mt-8 flex items-center gap-5">
+              <a
+                href="https://github.com/divtratech-ui"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="text-white/85 transition-transform hover:scale-110 hover:text-white"
+              >
+                <Github className="h-6 w-6" />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/divine-idowu-8ba762420/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="text-white/85 transition-transform hover:scale-110 hover:text-white"
+              >
+                <Linkedin className="h-6 w-6" />
+              </a>
+            </div>
           </div>
         </div>
 
@@ -240,17 +248,16 @@ function Index() {
           <ChevronDown className="h-8 w-8 animate-bounce" />
         </a>
       </section>
-      
+
       {/* SKILLS */}
       <SkillsSection />
 
       {/* PROJECTS */}
-      <section 
-        id="projects" 
+      <section
+        id="projects"
         ref={projectsRef}
-        className={`relative border-t border-white/10 px-6 py-20 md:px-12 scroll-morph-element ${
-          projectsInView ? "is-visible" : ""
-        }`}
+        className={`relative border-t border-white/10 px-6 py-20 md:px-12 scroll-morph-element ${projectsInView ? "is-visible" : ""
+          }`}
       >
         <div className="mx-auto max-w-6xl">
           <h2 className="mb-10 text-3xl font-bold text-white md:text-4xl">
@@ -268,8 +275,8 @@ function Index() {
                   {isWeb && previewUrl ? (
                     /* Live Iframe Web Preview */
                     <div className="absolute inset-0 h-full w-full opacity-40 transition-opacity duration-300 group-hover:opacity-70 pointer-events-none">
-                      <iframe 
-                        src={previewUrl} 
+                      <iframe
+                        src={previewUrl}
                         title={`${title} preview`}
                         className="h-[133.33%] w-[133.33%] origin-top-left scale-[0.75] border-0 select-none"
                         loading="lazy"
@@ -278,14 +285,14 @@ function Index() {
                   ) : (
                     /* Python Project Custom Image Asset */
                     imageUrl && (
-                      <img 
-                        src={imageUrl} 
-                        alt={`${title} snapshot`} 
-                        className="absolute inset-0 h-full w-full object-cover opacity-40 transition-all duration-500 group-hover:scale-105 group-hover:opacity-60" 
+                      <img
+                        src={imageUrl}
+                        alt={`${title} snapshot`}
+                        className="absolute inset-0 h-full w-full object-cover opacity-40 transition-all duration-500 group-hover:scale-105 group-hover:opacity-60"
                       />
                     )
                   )}
-                  
+
                   {/* Fallback Overlay Icon */}
                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.08),transparent_60%)]" />
                 </div>
@@ -300,7 +307,7 @@ function Index() {
                   <p className="font-serif-italic text-white/75 leading-relaxed">
                     {description}
                   </p>
-                  
+
                   {/* Action Links Tray */}
                   <div className="mt-auto flex items-center gap-4 pt-2">
                     {/* GitHub remains for all */}
@@ -338,13 +345,13 @@ function Index() {
           {/* Contact Details */}
           <div className="flex flex-col gap-1 text-left sm:flex-row sm:gap-6">
             <span className="font-semibold text-white/70">Contact Us:</span>
-            <a  
+            <a
               className="transition-colors hover:text-white"
             >
               divtratech@gmail.com
             </a>
             <span className="hidden text-white/20 sm:inline">|</span>
-            <a  
+            <a
               className="transition-colors hover:text-white"
             >
               +234 708 356 0062
@@ -364,7 +371,7 @@ function Index() {
 const CIRCUMFERENCE = 2 * Math.PI * 80;
 function SkillsSection() {
   const [scrollRef, inView] = useIntersectionObserver({ threshold: 0.15 });
-  
+
   let cumulative = 0;
   const segments = SKILLS.map((s) => {
     const arc = (s.value / 100) * CIRCUMFERENCE;
@@ -378,9 +385,8 @@ function SkillsSection() {
     <section
       id="skills"
       ref={scrollRef}
-      className={`relative overflow-x-clip border-t border-white/10 bg-black px-6 py-24 md:px-12 scroll-morph-element ${
-        inView ? "is-visible" : ""
-      }`}
+      className={`relative overflow-x-clip border-t border-white/10 bg-black px-6 py-24 md:px-12 scroll-morph-element ${inView ? "is-visible" : ""
+        }`}
     >
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 md:grid-cols-2">
         {/* Donut chart */}
@@ -421,7 +427,7 @@ function SkillsSection() {
               />
             ))}
           </svg>
-          
+
           {/* Center label */}
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
             <span
@@ -436,14 +442,14 @@ function SkillsSection() {
           </div>
 
           {/* Corner floating language badges */}
-          <SkillBadge 
-            icon={<SiCplusplus className="h-5 w-5 text-[#00599C]" />} 
+          <SkillBadge
+            icon={<SiCplusplus className="h-5 w-5 text-[#00599C]" />}
             className={`-left-8 top-12 ${inView ? 'animate-float' : ''}`}
-            variant="hex" 
+            variant="hex"
           />
-          <SkillBadge 
-            icon={<SiPython className="h-5 w-5 text-[#3776AB]" />} 
-            className={`bottom-4 right-1 ${inView ? 'animate-float' : ''}`} 
+          <SkillBadge
+            icon={<SiPython className="h-5 w-5 text-[#3776AB]" />}
+            className={`bottom-4 right-1 ${inView ? 'animate-float' : ''}`}
             delay="0.5s"
           />
           <SkillBadge
@@ -451,12 +457,12 @@ function SkillsSection() {
             className={`right-0 top-9 ${inView ? 'animate-float' : ''}`}
             delay="1s"
           />
-          <SkillBadge 
-            icon={<SiTypescript className="h-5 w-5 text-[#3178C6]" />} 
-            className={`bottom-2 left-4 ${inView ? 'animate-float' : ''}`} 
-            delay="1.5s" 
+          <SkillBadge
+            icon={<SiTypescript className="h-5 w-5 text-[#3178C6]" />}
+            className={`bottom-2 left-4 ${inView ? 'animate-float' : ''}`}
+            delay="1.5s"
           />
-          
+
           <div className="absolute right-[67%] top-0 text-sm text-white/80 animate-float sm:text-base">Others</div>
         </div>
 
@@ -542,11 +548,11 @@ function SkillBadge({
 }: SkillBadgeProps) {
   const base =
     "absolute flex h-11 w-11 items-center justify-center text-xs font-bold text-white/90 backdrop-blur-sm bg-black/20 rounded-xl";
-    
+
   if (variant === "hex") {
     return (
-      <div 
-        className={`${base} !bg-transparent ${className ?? ""}`} 
+      <div
+        className={`${base} !bg-transparent ${className ?? ""}`}
         style={{ animationDelay: delay }}
       >
         <svg viewBox="0 0 40 40" className="absolute inset-0 h-full w-full drop-shadow-md">
